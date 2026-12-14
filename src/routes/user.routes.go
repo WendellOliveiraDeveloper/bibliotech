@@ -13,5 +13,6 @@ func UserRoutes(router *gin.RouterGroup, controller *controllers.UserController)
 		user.GET("", controller.GetAllUsers)
 		user.GET("/:id", controller.FindUserByID)
 		user.POST("", controller.CreateUser)
+		user.PATCH("/update/:id", controller.UpdateUserByID)
 	}
 }

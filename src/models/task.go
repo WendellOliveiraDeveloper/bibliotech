@@ -7,16 +7,3 @@ type Task struct {
 	UsuarioID int    `json:"usuario_id"`
 	Status    bool   `json:"status"`
 }
-
-const (
-	TableName        = "tasks"
-	CreateTableQuery = `
-	CREATE TABLE IF NOT EXISTS tasks (
-		id SERIAL PRIMARY KEY,
-		titulo VARCHAR(255) NOT NULL,
-		descricao TEXT,
-		usuario_id INTEGER REFERENCES users(id),
-		status BOOLEAN DEFAULT FALSE
-	)
-	`
-)

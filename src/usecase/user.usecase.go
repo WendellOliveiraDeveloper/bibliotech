@@ -40,6 +40,39 @@ func (uc *UserUseCase) CreateUser(user *models.Usuario) error {
 	return uc.repository.CreateUser(user)
 }
 
+func (uc *UserUseCase) UpdateUserByID(id string, user *models.Usuario) (*models.Usuario, error) {
+	userExist, err := uc.repository.GetUserByID(id)
+	if err != nil {
+		return nil, fmt.Errorf("erro ao buscar usuário %s: %w", id, err)
+	}
+	if userExist == nil {
+		return nil, fmt.Errorf("usuário %s não existe na base", id)
+	}
+
+	// Update parcial: só sobrescreve o que veio preenchido
+	if user.Nome != "" {
+		userExist.Nome = user.Nome
+	}
+
+	if user.Telefone != "" {
+		userExist.Telefone = user.Telefone
+	}
+
+	if user.Email != "" && user.Email != userExist.Email {
+		other, err := uc.repository.GetUserByEmail(user.Email)
+		if err == nil && other != nil && other.ID != userExist.ID {
+			return nil, fmt.Errorf("email %s já está em uso", user.Email)
+		}
+		userExist.Email = user.Email
+	}
+
+	if err := uc.repository.UpdateUser(userExist); err != nil {
+		return nil, err
+	}
+
+	return userExist, nil
+}
+
 func (uc *UserUseCase) GetAllUsers() ([]models.Usuario, error) {
 	return uc.repository.GetAllUsers()
 }

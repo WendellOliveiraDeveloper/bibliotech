@@ -47,6 +47,26 @@ func (request *UserRepository) GetUserByID(id string) (*models.Usuario, error) {
 	return &user, nil
 }
 
+func (r *UserRepository) UpdateUser(user *models.Usuario) error {
+	resultado := r.DB.Model(&models.Usuario{}).
+		Where("id = ?", user.ID).
+		Updates(map[string]interface{}{
+			"nome":     user.Nome,
+			"email":    user.Email,
+			"telefone": user.Telefone,
+		})
+
+	if resultado.Error != nil {
+		return resultado.Error
+	}
+
+	if resultado.RowsAffected == 0 {
+		return fmt.Errorf("Nenhum usuário atualizado, id %v não encontrado", user.ID)
+	}
+
+	return nil
+}
+
 func (r *UserRepository) GetAllUsers() ([]models.Usuario, error) {
 	var users []models.Usuario
 	if err := r.DB.Find(&users).Error; err != nil {

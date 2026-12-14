@@ -2,7 +2,6 @@ package controllers
 
 import (
 	"513-back-service/src/models"
-	_ "513-back-service/src/models"
 	"513-back-service/src/usecase"
 	"net/http"
 
@@ -92,9 +91,41 @@ func (controller *UserController) FindUserByID(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusOK, gin.H{
 		"user": gin.H{
-			"id":    user.ID,
-			"nome":  user.Nome,
-			"email": user.Email,
+			"id":       user.ID,
+			"nome":     user.Nome,
+			"email":    user.Email,
+			"telefone": user.Telefone,
+		},
+	})
+}
+
+func (controller *UserController) UpdateUserByID(ctx *gin.Context) {
+	id := ctx.Param("id")
+
+	var payload models.Usuario
+
+	if err := ctx.ShouldBindJSON(&payload); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": "Dados inválidos",
+		})
+		return
+	}
+
+	updated, err := controller.userUsecase.UpdateUserByID(id, &payload)
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"message": "Usuário atualizado com sucesso",
+		"user": gin.H{
+			"id":       updated.ID,
+			"nome":     updated.Nome,
+			"email":    updated.Email,
+			"telefone": updated.Telefone,
 		},
 	})
 }
