@@ -1,0 +1,17 @@
+package routes
+
+import (
+	"513-back-service/src/controllers"
+
+	"github.com/gin-gonic/gin"
+)
+
+func UserRoutes(router *gin.RouterGroup, controller *controllers.UserController) {
+	user := router.Group("/users")
+
+	{
+		user.GET("", controller.GetAllUsers)
+		user.GET("/:id", controller.FindUserByID)
+		user.POST("", controller.CreateUser)
+	}
+}

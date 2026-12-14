@@ -1,0 +1,100 @@
+package controllers
+
+import (
+	"513-back-service/src/models"
+	_ "513-back-service/src/models"
+	"513-back-service/src/usecase"
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+)
+
+type UserController struct {
+	userUsecase *usecase.UserUseCase
+}
+
+func NewUserController(useCase *usecase.UserUseCase) *UserController {
+	return &UserController{
+		userUsecase: useCase,
+	}
+}
+
+func (controller *UserController) Heath(ctx *gin.Context) {
+	ctx.JSON(http.StatusOK, gin.H{
+		"status": "ok",
+	})
+}
+
+func (controller *UserController) CreateUser(ctx *gin.Context) {
+	var user models.Usuario
+
+	if err := ctx.ShouldBindJSON(&user); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": "Dados inválidos",
+		})
+		return
+	}
+
+	err := controller.userUsecase.CreateUser(&user)
+
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+
+		return
+	}
+
+	ctx.JSON(http.StatusCreated, gin.H{
+		"menssage": "Usuário criado com sucesso",
+		"user": gin.H{
+			"id":    user.ID,
+			"nome":  user.Nome,
+			"email": user.Email,
+		},
+	})
+}
+
+func (controller *UserController) GetAllUsers(ctx *gin.Context) {
+	users, err := controller.userUsecase.GetAllUsers()
+	if err != nil {
+		ctx.JSON(http.StatusInternalServerError, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	// Nunca devolva a senha (nem o hash) na resposta
+	response := make([]gin.H, 0, len(users))
+	for _, u := range users {
+		response = append(response, gin.H{
+			"id":    u.ID,
+			"nome":  u.Nome,
+			"email": u.Email,
+		})
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"users": response,
+	})
+}
+
+func (controller *UserController) FindUserByID(ctx *gin.Context) {
+	id := ctx.Param("id")
+
+	user, err := controller.userUsecase.GetUserByID(id)
+	if err != nil {
+		ctx.JSON(http.StatusNotFound, gin.H{
+			"error": "Usuário não encontrado",
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"user": gin.H{
+			"id":    user.ID,
+			"nome":  user.Nome,
+			"email": user.Email,
+		},
+	})
+}
