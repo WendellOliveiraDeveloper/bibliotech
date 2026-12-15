@@ -2,10 +2,13 @@ package repository
 
 import (
 	"513-back-service/src/models"
+	"errors"
 	"fmt"
 
 	"gorm.io/gorm"
 )
+
+var ErrClienteNotFound = errors.New("cliente não encontrado")
 
 type ClienteRepository struct {
 	DB *gorm.DB
@@ -44,22 +47,35 @@ func (request *ClienteRepository) UpdateClient(cliente *models.Cliente) error {
 func (request *ClienteRepository) FindClientByEmail(email string) (*models.Cliente, error) {
 	var client models.Cliente
 
-	err := request.DB.Where("email = ?", email).First(&client)
-
-	if err != nil {
+	if err := request.DB.Where("email = ?", email).First(&client); err != nil {
 		return nil, fmt.Errorf("Erro ao buscar cliente %v", err)
 	}
 
 	return &client, nil
 }
 
-func (request *ClienteRepository) FindClientByID(id string) (*models.Cliente, error) {
+func (r *ClienteRepository) DesativaCliente(id uint) error {
+	resultado := r.DB.Where("ID = ?", id).Update("isDesativado", true)
+
+	if resultado.Error != nil {
+		return resultado.Error
+	}
+
+	if resultado.RowsAffected == 0 {
+		return fmt.Errorf("Nenhum usuário atualizado, id %v não encontrado", id)
+	}
+
+	return nil
+}
+
+func (r *ClienteRepository) FindClientByID(id uint) (*models.Cliente, error) {
 	var cliente models.Cliente
 
-	err := request.DB.Where("ID = ?", id)
-
-	if err != nil {
-		return nil, fmt.Errorf("Usuário não encontrado %v", err)
+	if err := r.DB.First(&cliente, id).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrClienteNotFound
+		}
+		return nil, fmt.Errorf("erro ao buscar cliente: %w", err)
 	}
 
 	return &cliente, nil
