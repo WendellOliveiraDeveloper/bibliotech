@@ -1,4 +1,4 @@
-module 513-back-service
+module library-back-service
 
 go 1.27.4
 

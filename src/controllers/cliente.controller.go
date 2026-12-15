@@ -1,8 +1,8 @@
 package controllers
 
 import (
-	"513-back-service/src/dto"
-	"513-back-service/src/useCase"
+	"library-back-service/src/dto"
+	"library-back-service/src/useCase"
 	"net/http"
 	"strconv"
 

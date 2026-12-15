@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\controllers",
+    "\\src\\models",
+    "\\src\\usecase"
+  ],
+  "SelectedNode": "\\src\\models\\usuario.go",
+  "PreviewInSolutionExplorer": false
+}

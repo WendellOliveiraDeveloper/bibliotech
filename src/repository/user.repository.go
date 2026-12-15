@@ -1,7 +1,7 @@
 package repository
 
 import (
-	"513-back-service/src/models"
+	"library-back-service/src/models"
 	_ "database/sql"
 	_ "errors"
 	"fmt"

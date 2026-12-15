@@ -1,12 +1,12 @@
 package useCase
 
 import (
-	"513-back-service/src/dto"
-	mapper "513-back-service/src/mappers"
-	_ "513-back-service/src/models"
-	"513-back-service/src/repository"
 	"errors"
 	"fmt"
+	"library-back-service/src/dto"
+	mapper "library-back-service/src/mappers"
+	_ "library-back-service/src/models"
+	"library-back-service/src/repository"
 )
 
 var ErrEmailJaCadastrado = errors.New("já existe um cliente com esse e-mail")

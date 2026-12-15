@@ -1,8 +1,8 @@
 package useCase
 
 import (
-	"513-back-service/src/models"
-	"513-back-service/src/repository"
+	"library-back-service/src/models"
+	"library-back-service/src/repository"
 	_ "errors"
 	"fmt"
 	"time"

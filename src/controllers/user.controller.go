@@ -1,8 +1,8 @@
 package controllers
 
 import (
-	"513-back-service/src/models"
-	"513-back-service/src/useCase"
+	"library-back-service/src/models"
+	"library-back-service/src/useCase"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

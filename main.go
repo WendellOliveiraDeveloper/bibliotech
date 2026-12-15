@@ -3,12 +3,12 @@ package main
 import (
 	"log"
 
-	"513-back-service/config"
-	"513-back-service/src/controllers"
-	"513-back-service/src/models"
-	"513-back-service/src/repository"
-	"513-back-service/src/routes"
-	"513-back-service/src/useCase"
+	"library-back-service/config"
+	"library-back-service/src/controllers"
+	"library-back-service/src/models"
+	"library-back-service/src/repository"
+	"library-back-service/src/routes"
+	"library-back-service/src/useCase"
 
 	"github.com/gin-gonic/gin"
 )

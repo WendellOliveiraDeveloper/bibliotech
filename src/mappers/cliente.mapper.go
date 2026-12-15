@@ -1,8 +1,8 @@
 package mapper
 
 import (
-	"513-back-service/src/dto"
-	"513-back-service/src/models"
+	"library-back-service/src/dto"
+	"library-back-service/src/models"
 )
 
 func ToClienteModel(req *dto.CreateClienteRequestDTO, usuarioID uint) *models.Cliente {

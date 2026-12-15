@@ -1,7 +1,7 @@
 package routes
 
 import (
-	"513-back-service/src/controllers"
+	"library-back-service/src/controllers"
 
 	"github.com/gin-gonic/gin"
 )
