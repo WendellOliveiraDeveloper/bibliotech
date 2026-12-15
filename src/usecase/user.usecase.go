@@ -3,6 +3,7 @@ package usecase
 import (
 	"513-back-service/src/models"
 	"513-back-service/src/repository"
+	_ "errors"
 	"fmt"
 
 	"golang.org/x/crypto/bcrypt"
@@ -73,10 +74,60 @@ func (uc *UserUseCase) UpdateUserByID(id string, user *models.Usuario) (*models.
 	return userExist, nil
 }
 
+func (uc *UserUseCase) UpdateUserPassword(id string, user *models.Usuario) error {
+	userExist, err := uc.repository.GetUserByID(id)
+
+	if err != nil {
+		return fmt.Errorf("Erro ao cadastrar %w", err)
+	}
+
+	if userExist == nil {
+		return fmt.Errorf("Usuário não encontrado %s: %w", id, err)
+	}
+
+	// Update parcial: só sobrescreve o que veio preenchido
+	if user.Nome != "" {
+		userExist.Nome = user.Nome
+	}
+
+	if user.Telefone != "" {
+		userExist.Telefone = user.Telefone
+	}
+
+	if user.Email != "" && user.Email != userExist.Email {
+		other, err := uc.repository.GetUserByEmail(user.Email)
+		if err == nil && other != nil && other.ID != userExist.ID {
+			return fmt.Errorf("email %s já está em uso", user.Email)
+		}
+		userExist.Email = user.Email
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword(
+		[]byte(user.Senha),
+		bcrypt.DefaultCost,
+	)
+
+	if err != nil {
+		return err
+	}
+
+	user.Senha = string(hashedPassword)
+
+	if err := uc.repository.UpdateUser(userExist); err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func (uc *UserUseCase) GetAllUsers() ([]models.Usuario, error) {
 	return uc.repository.GetAllUsers()
 }
 
 func (uc *UserUseCase) GetUserByID(id string) (*models.Usuario, error) {
 	return uc.repository.GetUserByID(id)
+}
+
+func (uc *UserUseCase) DeleteUserByID(id string) error {
+	return uc.repository.DeleteUserByID(id)
 }

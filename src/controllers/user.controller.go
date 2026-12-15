@@ -129,3 +129,44 @@ func (controller *UserController) UpdateUserByID(ctx *gin.Context) {
 		},
 	})
 }
+
+func (controller *UserController) UpdateUserPassword(ctx *gin.Context) {
+	id := ctx.Param("id")
+
+	var payload models.Usuario
+
+	if err := ctx.ShouldBindJSON(&payload); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": "Dados inválidos",
+		})
+		return
+	}
+
+	err := controller.userUsecase.UpdateUserPassword(id, &payload)
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"message": "Usuário atualizado com sucesso",
+	})
+}
+
+func (controller *UserController) DeleteUserByID(ctx *gin.Context) {
+	id := ctx.Param("id")
+
+	err := controller.userUsecase.DeleteUserByID(id)
+
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"erro": err.Error(),
+		})
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"message": "usuário deletado",
+	})
+}

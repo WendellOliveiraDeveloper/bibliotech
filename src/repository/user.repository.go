@@ -67,6 +67,38 @@ func (r *UserRepository) UpdateUser(user *models.Usuario) error {
 	return nil
 }
 
+func (r *UserRepository) UpdateUserPassword(user *models.Usuario) error {
+	result := r.DB.Model(&models.Usuario{}).
+		Where("id = ?", user.ID).
+		Updates(map[string]interface{}{
+			"senha": user.Senha,
+		})
+
+	if result.Error != nil {
+		return result.Error
+	}
+
+	if result.RowsAffected == 0 {
+		return fmt.Errorf("Nenhum usuário que teve sua senha atualizada %v", user.ID)
+	}
+
+	return nil
+}
+
+func (r *UserRepository) DeleteUserByID(id string) error {
+	result := r.DB.Where("id = ?", id).Delete(&models.Usuario{})
+
+	if result.Error != nil {
+		return fmt.Errorf("erro ao deletar usuário %s: %w", id, result.Error)
+	}
+
+	if result.RowsAffected == 0 {
+		return fmt.Errorf("usuário não existente na base de dados: %s", id)
+	}
+
+	return nil
+}
+
 func (r *UserRepository) GetAllUsers() ([]models.Usuario, error) {
 	var users []models.Usuario
 	if err := r.DB.Find(&users).Error; err != nil {
