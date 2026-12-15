@@ -2,17 +2,17 @@ package controllers
 
 import (
 	"513-back-service/src/models"
-	"513-back-service/src/usecase"
+	"513-back-service/src/useCase"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
 )
 
 type UserController struct {
-	userUsecase *usecase.UserUseCase
+	userUsecase *useCase.UserUseCase
 }
 
-func NewUserController(useCase *usecase.UserUseCase) *UserController {
+func NewUserController(useCase *useCase.UserUseCase) *UserController {
 	return &UserController{
 		userUsecase: useCase,
 	}
@@ -47,9 +47,11 @@ func (controller *UserController) CreateUser(ctx *gin.Context) {
 	ctx.JSON(http.StatusCreated, gin.H{
 		"menssage": "Usuário criado com sucesso",
 		"user": gin.H{
-			"id":    user.ID,
-			"nome":  user.Nome,
-			"email": user.Email,
+			"id":         user.ID,
+			"nome":       user.Nome,
+			"username":   user.Username,
+			"email":      user.Email,
+			"created_at": user.CreatedAt,
 		},
 	})
 }
@@ -91,10 +93,11 @@ func (controller *UserController) FindUserByID(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusOK, gin.H{
 		"user": gin.H{
-			"id":       user.ID,
-			"nome":     user.Nome,
-			"email":    user.Email,
-			"telefone": user.Telefone,
+			"id":         user.ID,
+			"nome":       user.Nome,
+			"username":   user.Username,
+			"email":      user.Email,
+			"updated_at": user.UpdatedAt,
 		},
 	})
 }
@@ -122,10 +125,11 @@ func (controller *UserController) UpdateUserByID(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{
 		"message": "Usuário atualizado com sucesso",
 		"user": gin.H{
-			"id":       updated.ID,
-			"nome":     updated.Nome,
-			"email":    updated.Email,
-			"telefone": updated.Telefone,
+			"id":         updated.ID,
+			"nome":       updated.Nome,
+			"username":   updated.Username,
+			"email":      updated.Email,
+			"Updated_at": updated.UpdatedAt,
 		},
 	})
 }

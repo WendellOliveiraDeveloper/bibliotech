@@ -52,8 +52,8 @@ func (r *UserRepository) UpdateUser(user *models.Usuario) error {
 		Where("id = ?", user.ID).
 		Updates(map[string]interface{}{
 			"nome":     user.Nome,
+			"username": user.Username,
 			"email":    user.Email,
-			"telefone": user.Telefone,
 		})
 
 	if resultado.Error != nil {

@@ -1,10 +1,11 @@
-package usecase
+package useCase
 
 import (
 	"513-back-service/src/models"
 	"513-back-service/src/repository"
 	_ "errors"
 	"fmt"
+	"time"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -55,8 +56,8 @@ func (uc *UserUseCase) UpdateUserByID(id string, user *models.Usuario) (*models.
 		userExist.Nome = user.Nome
 	}
 
-	if user.Telefone != "" {
-		userExist.Telefone = user.Telefone
+	if user.Username != "" {
+		userExist.Username = user.Username
 	}
 
 	if user.Email != "" && user.Email != userExist.Email {
@@ -66,6 +67,8 @@ func (uc *UserUseCase) UpdateUserByID(id string, user *models.Usuario) (*models.
 		}
 		userExist.Email = user.Email
 	}
+
+	userExist.UpdatedAt = time.Now()
 
 	if err := uc.repository.UpdateUser(userExist); err != nil {
 		return nil, err
@@ -90,8 +93,8 @@ func (uc *UserUseCase) UpdateUserPassword(id string, user *models.Usuario) error
 		userExist.Nome = user.Nome
 	}
 
-	if user.Telefone != "" {
-		userExist.Telefone = user.Telefone
+	if user.Username != "" {
+		userExist.Username = user.Username
 	}
 
 	if user.Email != "" && user.Email != userExist.Email {
@@ -106,6 +109,8 @@ func (uc *UserUseCase) UpdateUserPassword(id string, user *models.Usuario) error
 		[]byte(user.Senha),
 		bcrypt.DefaultCost,
 	)
+
+	userExist.UpdatedAt = time.Now()
 
 	if err != nil {
 		return err

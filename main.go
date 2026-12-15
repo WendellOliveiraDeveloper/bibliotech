@@ -8,7 +8,7 @@ import (
 	"513-back-service/src/models"
 	"513-back-service/src/repository"
 	"513-back-service/src/routes"
-	"513-back-service/src/usecase"
+	"513-back-service/src/useCase"
 
 	"github.com/gin-gonic/gin"
 )
@@ -32,7 +32,7 @@ func main() {
 	userRepository := repository.NewUserRepository(dbConn)
 
 	// UseCase
-	userUsecase := usecase.NewUserUseCase(userRepository)
+	userUsecase := useCase.NewUserUseCase(userRepository)
 
 	// Controller
 	userController := controllers.NewUserController(userUsecase)
