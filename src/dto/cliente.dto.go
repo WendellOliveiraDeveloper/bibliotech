@@ -17,10 +17,11 @@ type UpdateClienteRequestDTO struct {
 }
 
 type ClienteResponseDTO struct {
-	ID        uint      `json:"id"`
-	Nome      string    `json:"nome"`
-	Email     string    `json:"email"`
-	Telefone  string    `json:"telefone"`
-	CreatedAt time.Time `json:"createdAt"`
-	UpdatedAt time.Time `json:"updatedAt"`
+	ID         uint      `json:"id"`
+	Nome       string    `json:"nome"`
+	Email      string    `json:"email"`
+	Telefone   string    `json:"telefone"`
+	CreatedAt  time.Time `json:"createdAt"`
+	UpdatedAt  time.Time `json:"updatedAt"`
+	IsDesativo bool      `json:"isDesativado"`
 }
