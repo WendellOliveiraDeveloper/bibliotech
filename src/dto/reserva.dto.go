@@ -14,18 +14,18 @@ type CreateReservaDTO struct {
 }
 
 type UpdateReservaDTO struct {
-	ClienteID     *uint                `json:"clienteId" gorm:"not null;index"`
-	LivroID       *uint                `json:"livroId" gorm:"not null;index"`
+	ClienteID     *uint                `json:"clienteId"`
+	LivroID       *uint                `json:"livroId"`
 	DataDevolucao *time.Time           `json:"dataDevolucao"`
-	Status        *enums.StatusReserva `json:"status" gorm:"default:'ATIVA'"`
+	Status        *enums.StatusReserva `json:"status"`
 }
 
 type ResponseReservaDTO struct {
-	ID            uint                `json:"id" gorm:"primaryKey;autoIncrement"`
-	ClienteID     uint                `json:"clienteId" gorm:"not null;index"`
-	LivroID       uint                `json:"livroId" gorm:"not null;index"`
+	ID            uint                `json:"id"`
+	ClienteID     uint                `json:"clienteId"`
+	LivroID       uint                `json:"livroId"`
 	Livro         models.Livros       `json:"livro,omitempty"`
 	DataReserva   time.Time           `json:"dataReserva"`
 	DataDevolucao time.Time           `json:"dataDevolucao"`
-	Status        enums.StatusReserva `json:"status" gorm:"default:'ATIVA'"`
+	Status        enums.StatusReserva `json:"status"`
 }

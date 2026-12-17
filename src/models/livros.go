@@ -10,4 +10,5 @@ type Livros struct {
 	Autor      string    `json:"autor"`
 	Disponivel bool      `json:"disponivel" gorm:"default:true"`
 	CreatedAt  time.Time `json:"createdAt"`
+	UpdatedAt  time.Time `jsons:"updatedAt"`
 }
