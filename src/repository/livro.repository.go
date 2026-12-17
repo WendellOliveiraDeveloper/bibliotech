@@ -3,6 +3,7 @@ package repository
 import (
 	"fmt"
 	"library-back-service/src/models"
+	"time"
 
 	"gorm.io/gorm"
 )
@@ -17,8 +18,30 @@ func NewLivroRepository(db *gorm.DB) *LivroRepository {
 	}
 }
 
-func (r *LivroRepository) CreateLivro(livro models.Livros) error {
+func (r *LivroRepository) CreateLivro(livro *models.Livros) error {
 	return r.DB.Create(livro).Error
+}
+
+func (r *LivroRepository) UpdateLivroByID(livro *models.Livros) error {
+	resultQuery := r.DB.Model(&models.Livros{}).
+		Where("ID = ?", livro.ID).
+		Updates(map[string]interface{}{
+			"titulo":     livro.Titulo,
+			"autor":      livro.Autor,
+			"disponivel": livro.Disponivel,
+		})
+
+	livro.UpdatedAt = time.Now()
+
+	if resultQuery.Error != nil {
+		return resultQuery.Error
+	}
+
+	if resultQuery.RowsAffected == 0 {
+		return fmt.Errorf("Nenhum livro atualizado %v", livro.ID)
+	}
+
+	return nil
 }
 
 func (r *LivroRepository) FindLivroByID(id uint) (*models.Livros, error) {
@@ -43,4 +66,14 @@ func (r *LivroRepository) FindLivroByTitulo(titulo string) (*models.Livros, erro
 	}
 
 	return &livro, err
+}
+
+func (r *LivroRepository) GetAllLivros() ([]models.Livros, error) {
+	var livros []models.Livros
+
+	if err := r.DB.Find(&livros).Error; err != nil {
+		return nil, fmt.Errorf("failed to retrieve books: %w", err)
+	}
+
+	return livros, nil
 }

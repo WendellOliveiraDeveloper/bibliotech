@@ -51,3 +51,26 @@ func (controller *ClienteController) CreateClient(ctx *gin.Context) {
 		"cliente": cliente,
 	})
 }
+
+func (controller *ClienteController) GetClienteById(ctx *gin.Context) {
+	clienteId, err := strconv.ParseUint(ctx.Param("id"), 10, 64)
+
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": "informações inválidas",
+		})
+		return
+	}
+
+	cliente, err := controller.clienteUsecase.FindClienteByID(uint(clienteId))
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"cliente": cliente,
+	})
+}

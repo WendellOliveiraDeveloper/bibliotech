@@ -11,5 +11,6 @@ func ClientRoutes(router *gin.RouterGroup, controller *controllers.ClienteContro
 
 	{
 		client.POST("", controller.CreateClient)
+		client.GET("/:id", controller.GetClienteById)
 	}
 }
